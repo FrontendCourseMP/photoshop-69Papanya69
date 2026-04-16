@@ -1,0 +1,39 @@
+.status-bar {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 12px 20px;
+  background-color: #1f1f1f;
+  border-top: 2px solid #333333;
+  font-size: 13px;
+  color: #b0b0b0;
+  flex-wrap: wrap;
+  box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.status-item {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.status-item strong {
+  color: #667eea;
+  font-weight: 600;
+}
+
+.status-separator {
+  color: #444;
+}
+
+@media (max-width: 768px) {
+  .status-bar {
+    font-size: 12px;
+    gap: 8px;
+    padding: 10px 15px;
+  }
+
+  .status-separator {
+    display: none;
+  }
+}
