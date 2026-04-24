@@ -65,7 +65,7 @@ export function decodeGB7(buffer: ArrayBuffer): ImageData {
   const height = view.getUint16(offset);
   offset += 2;
 
-  const reserved = view.getUint16(offset);
+  // Skip reserved bytes
   offset += 2;
 
   // Read pixel data
@@ -186,29 +186,13 @@ export async function loadImageFromFile(
         ctx.drawImage(img, 0, 0);
         const canvasImageData = ctx.getImageData(0, 0, img.width, img.height);
 
-        // Convert to grayscale
-        const grayData = new Uint8ClampedArray(canvasImageData.data.length);
-        for (let i = 0; i < canvasImageData.data.length; i += 4) {
-          const r = canvasImageData.data[i];
-          const g = canvasImageData.data[i + 1];
-          const b = canvasImageData.data[i + 2];
-          const a = canvasImageData.data[i + 3];
-
-          // Convert RGB to grayscale using luminance formula
-          const gray = Math.round(0.299 * r + 0.587 * g + 0.114 * b);
-
-          grayData[i] = gray;
-          grayData[i + 1] = gray;
-          grayData[i + 2] = gray;
-          grayData[i + 3] = a;
-        }
-
+        // Keep original color data (RGBA)
         const imageData: ImageData = {
           width: img.width,
           height: img.height,
-          data: grayData,
-          colorDepth: 8,
-          hasMask: false,
+          data: new Uint8ClampedArray(canvasImageData.data),
+          colorDepth: 32, // RGBA = 32-bit
+          hasMask: true, // PNG/JPG loaded with canvas always have alpha channel
         };
 
         resolve({ canvas, imageData });

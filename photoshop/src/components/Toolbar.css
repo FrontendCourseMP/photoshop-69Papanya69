@@ -1,0 +1,145 @@
+.toolbar {
+  width: 80px;
+  background-color: #2a2a2a;
+  border-right: 1px solid #1a1a1a;
+  box-shadow: 2px 0 8px rgba(0, 0, 0, 0.3);
+  display: flex;
+  flex-direction: column;
+  padding: 16px 0;
+  gap: 16px;
+  overflow-y: auto;
+}
+
+.toolbar-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 0 12px;
+  color: #e0e0e0;
+}
+
+.toolbar-header i {
+  font-size: 20px;
+  color: #667eea;
+}
+
+.toolbar-header span {
+  font-size: 11px;
+  font-weight: 600;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.toolbar-tools {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 0 8px;
+}
+
+.tool-button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 12px 8px;
+  background-color: #363636;
+  border: 2px solid transparent;
+  border-radius: 6px;
+  color: #b0b0b0;
+  cursor: pointer;
+  transition: all 0.2s;
+  position: relative;
+}
+
+.tool-button i {
+  font-size: 18px;
+}
+
+.tool-label {
+  font-size: 9px;
+  text-align: center;
+  white-space: normal;
+  word-break: break-word;
+  max-width: 55px;
+}
+
+.tool-button:hover {
+  background-color: #424242;
+  color: #e0e0e0;
+  border-color: #667eea;
+}
+
+.tool-button.active {
+  background-color: #667eea;
+  color: white;
+  border-color: #7c8eff;
+  box-shadow: 0 0 12px rgba(102, 126, 234, 0.4);
+}
+
+.toolbar-divider {
+  height: 1px;
+  background-color: #424242;
+  margin: 8px 12px;
+}
+
+.toolbar-section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 0 8px;
+}
+
+.toolbar-section h3 {
+  margin: 0;
+  font-size: 11px;
+  font-weight: 600;
+  color: #e0e0e0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  text-align: center;
+  justify-content: center;
+  text-transform: uppercase;
+}
+
+.toolbar-section i {
+  font-size: 10px;
+  color: #667eea;
+}
+
+.color-preview {
+  display: flex;
+  gap: 6px;
+  padding: 8px;
+  background-color: #363636;
+  border-radius: 4px;
+  position: relative;
+}
+
+.color-box {
+  width: 24px;
+  height: 24px;
+  border-radius: 3px;
+  border: 1px solid #505050;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.color-box.foreground {
+  background-color: #ffffff;
+}
+
+.color-box.background {
+  background-color: #000000;
+  position: absolute;
+  bottom: 4px;
+  right: 4px;
+  width: 16px;
+  height: 16px;
+}
+
+.color-box:hover {
+  transform: scale(1.05);
+}

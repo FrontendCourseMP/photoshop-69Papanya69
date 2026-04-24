@@ -28,7 +28,7 @@ export const Export: React.FC<ExportProps> = ({ imageData }) => {
     if (format === "gb7") {
       // Export as GB7
       const gb7Data = encodeGB7(imageData);
-      const blob = new Blob([gb7Data], { type: "application/octet-stream" });
+      const blob = new Blob([gb7Data as BlobPart], { type: "application/octet-stream" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;

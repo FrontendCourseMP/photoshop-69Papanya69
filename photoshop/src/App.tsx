@@ -1,7 +1,11 @@
 import { useState } from 'react'
 import './App.css'
+import { Header } from './components/Header'
+import { Toolbar, type ToolType } from './components/Toolbar'
 import { FileUpload } from './components/FileUpload'
 import { Canvas } from './components/Canvas'
+import { ChannelsPanel } from './components/ChannelsPanel'
+import { ColorInfo } from './components/ColorInfo'
 import { Export } from './components/Export'
 import { StatusBar } from './components/StatusBar'
 import type { ImageData } from './utils'
@@ -9,13 +13,28 @@ import type { ImageData } from './utils'
 function App() {
   const [imageData, setImageData] = useState<ImageData | null>(null)
   const [error, setError] = useState<string>('')
+  const [activeTool, setActiveTool] = useState<ToolType>('pointer')
+  const [activeChannels, setActiveChannels] = useState({
+    r: true,
+    g: true,
+    b: true,
+    a: true,
+  })
+  const [colorInfo, setColorInfo] = useState<{
+    color: { r: number; g: number; b: number; a?: number } | null
+    x: number | null
+    y: number | null
+  }>({ color: null, x: null, y: null })
+  const [showColorInfo, setShowColorInfo] = useState(false)
+
+  const handlePixelClick = (x: number, y: number, color: { r: number; g: number; b: number; a?: number }) => {
+    setColorInfo({ color, x, y })
+    setShowColorInfo(true)
+  }
 
   return (
     <div className="app">
-      <header className="app-header">
-        <h1><i className="fas fa-image"></i> Image Editor</h1>
-        <p>GB7 • PNG • JPG</p>
-      </header>
+      <Header />
 
       {error && (
         <div className="error-banner">
@@ -24,30 +43,60 @@ function App() {
         </div>
       )}
 
-      <div className="main-container">
-        <aside className="sidebar">
-          <div className="sidebar-section">
-            <h2><i className="fas fa-folder-open"></i> Open</h2>
-            <FileUpload
-              onImageLoaded={setImageData}
-              onError={setError}
+      <div className="main-layout">
+        <Toolbar activeTool={activeTool} onToolSelect={setActiveTool} />
+
+        <div className="workspace">
+          {/* Left Panel - File Operations */}
+          <aside className="left-panel">
+            <div className="panel-section">
+              <h2><i className="fas fa-folder-open"></i> Open</h2>
+              <FileUpload
+                onImageLoaded={setImageData}
+                onError={setError}
+              />
+            </div>
+
+            {imageData && (
+              <div className="panel-section">
+                <h2><i className="fas fa-download"></i> Export</h2>
+                <Export imageData={imageData} />
+              </div>
+            )}
+          </aside>
+
+          {/* Center - Canvas */}
+          <div className="canvas-area">
+            <Canvas
+              imageData={imageData}
+              activeChannels={activeChannels}
+              activeTool={activeTool}
+              onPixelClick={handlePixelClick}
             />
           </div>
 
+          {/* Right Panel - Channels */}
           {imageData && (
-            <div className="sidebar-section">
-              <h2><i className="fas fa-download"></i> Export</h2>
-              <Export imageData={imageData} />
-            </div>
+            <aside className="right-panel">
+              <ChannelsPanel
+                imageData={imageData}
+                activeChannels={activeChannels}
+                onChannelsChange={setActiveChannels}
+              />
+            </aside>
           )}
-        </aside>
-
-        <div className="canvas-wrapper">
-          <Canvas imageData={imageData} />
         </div>
       </div>
 
       <StatusBar imageData={imageData} />
+
+      <ColorInfo
+        color={colorInfo.color}
+        x={colorInfo.x}
+        y={colorInfo.y}
+        visible={showColorInfo}
+        onClose={() => setShowColorInfo(false)}
+      />
     </div>
   )
 }

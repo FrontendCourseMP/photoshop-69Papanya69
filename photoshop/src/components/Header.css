@@ -1,0 +1,72 @@
+.app-header {
+  background: linear-gradient(135deg, #2d3748 0%, #1a202c 100%);
+  color: white;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+  border-bottom: 2px solid #667eea;
+  padding: 0;
+}
+
+.header-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 20px;
+  gap: 40px;
+}
+
+.header-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.header-title i {
+  font-size: 28px;
+  color: #667eea;
+}
+
+.header-title h1 {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.header-menu {
+  display: flex;
+  gap: 30px;
+  flex: 1;
+  max-width: 400px;
+}
+
+.menu-group {
+  position: relative;
+  cursor: pointer;
+  padding: 8px 0;
+}
+
+.menu-label {
+  font-size: 14px;
+  font-weight: 500;
+  color: #e0e0e0;
+  transition: color 0.2s;
+}
+
+.menu-group:hover .menu-label {
+  color: #667eea;
+}
+
+.header-info {
+  display: flex;
+  justify-content: flex-end;
+  padding: 8px 20px;
+  background-color: rgba(0, 0, 0, 0.2);
+  border-top: 1px solid rgba(102, 126, 234, 0.3);
+  font-size: 12px;
+  color: #b0b0b0;
+  gap: 8px;
+}
+
+.header-info i {
+  opacity: 0.7;
+}

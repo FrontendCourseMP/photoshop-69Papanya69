@@ -1,0 +1,128 @@
+.channels-panel {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background-color: #2a2a2a;
+  border-right: 1px solid #1a1a1a;
+  box-shadow: -2px 0 8px rgba(0, 0, 0, 0.3);
+}
+
+.panel-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  background-color: #252525;
+  border-bottom: 1px solid #1a1a1a;
+  color: #e0e0e0;
+  font-weight: 600;
+}
+
+.panel-header i {
+  font-size: 16px;
+  color: #667eea;
+}
+
+.panel-header h3 {
+  margin: 0;
+  font-size: 14px;
+  text-transform: uppercase;
+}
+
+.panel-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 32px 16px;
+  color: #707070;
+  text-align: center;
+}
+
+.panel-empty i {
+  font-size: 28px;
+  opacity: 0.5;
+}
+
+.panel-empty p {
+  margin: 0;
+  font-size: 13px;
+}
+
+.channels-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  overflow-y: auto;
+}
+
+.channel-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px;
+  background-color: #363636;
+  border: 1px solid #424242;
+  border-radius: 4px;
+  transition: all 0.2s;
+  cursor: pointer;
+}
+
+.channel-item:hover {
+  background-color: #3d3d3d;
+  border-color: #667eea;
+}
+
+.channel-checkbox {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  position: relative;
+}
+
+.channel-checkbox input {
+  display: none;
+}
+
+.checkmark {
+  width: 16px;
+  height: 16px;
+  border: 2px solid #707070;
+  border-radius: 3px;
+  background-color: #2a2a2a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+}
+
+.channel-checkbox input:checked ~ .checkmark {
+  background-color: #667eea;
+  border-color: #667eea;
+}
+
+.channel-checkbox input:checked ~ .checkmark::after {
+  content: '✓';
+  color: white;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.channel-thumbnail {
+  width: 40px;
+  height: 40px;
+  border: 1px solid #505050;
+  border-radius: 2px;
+  flex-shrink: 0;
+  image-rendering: pixelated;
+  cursor: pointer;
+}
+
+.channel-name {
+  font-size: 12px;
+  color: #b0b0b0;
+  font-weight: 500;
+  flex: 1;
+}
